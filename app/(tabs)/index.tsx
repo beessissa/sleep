@@ -3,12 +3,12 @@ import { useRouter } from 'expo-router';
 import React, { useMemo } from 'react';
 import {
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { SleepCycleTimeline } from '../../src/components/SleepCycleTimeline';
 import { useApp } from '../../src/context/AppContext';
 import {
@@ -65,7 +65,7 @@ export default function HomeScreen() {
       colors={[palette.gradientStart, palette.gradientEnd]}
       style={styles.flex}
     >
-      <SafeAreaView style={styles.flex}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView
           contentContainerStyle={styles.container}
           showsVerticalScrollIndicator={false}

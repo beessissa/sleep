@@ -4,6 +4,12 @@ import com.sleepflow.app.domain.model.SleepCycleOption
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 object SleepCycleCalculator {
 
@@ -66,6 +72,21 @@ object SleepCycleCalculator {
         val hours = totalMinutes / 60
         val minutes = totalMinutes % 60
         return if (minutes == 0) "${hours}h" else "${hours}h ${minutes}m"
+    }
+
+    /**
+     * Averages times of day (minutes after midnight) around the clock,
+     * so 23:00 and 01:00 average to 00:00 and not to 12:00.
+     */
+    fun averageTimeOfDay(minutes: List<Int>): Int {
+        if (minutes.isEmpty()) return 0
+        val toAngle = 2 * PI / 1440
+        val x = minutes.sumOf { cos(it * toAngle) }
+        val y = minutes.sumOf { sin(it * toAngle) }
+
+        // Times spread evenly around the clock have no direction: use the plain mean.
+        if (hypot(x, y) < 1e-6) return minutes.average().roundToInt()
+        return ((atan2(y, x) / toAngle).roundToInt() + 1440) % 1440
     }
 
     private fun validateInputs(latencyMinutes: Int, cycleDurationMinutes: Int) {

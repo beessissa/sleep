@@ -40,6 +40,23 @@ export function formatDuration(totalMinutes: number): string {
   return `${hours}h ${minutes}m`;
 }
 
+/**
+ * Averages times of day (minutes after midnight) around the clock,
+ * so 23:00 and 01:00 average to 00:00 and not to 12:00.
+ */
+export function averageTimeOfDay(minutes: number[]): number {
+  if (minutes.length === 0) return 0;
+  const toAngle = (2 * Math.PI) / 1440;
+  const x = minutes.reduce((acc, m) => acc + Math.cos(m * toAngle), 0);
+  const y = minutes.reduce((acc, m) => acc + Math.sin(m * toAngle), 0);
+
+  // Times spread evenly around the clock have no direction: use the plain mean.
+  if (Math.hypot(x, y) < 1e-6) {
+    return Math.round(minutes.reduce((acc, m) => acc + m, 0) / minutes.length);
+  }
+  return (Math.round(Math.atan2(y, x) / toAngle) + 1440) % 1440;
+}
+
 export function getGreeting(now: Date = new Date()): string {
   const hour = now.getHours();
   if (hour < 5) return 'Rest well tonight';

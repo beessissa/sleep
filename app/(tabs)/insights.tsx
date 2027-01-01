@@ -1,8 +1,10 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../src/context/AppContext';
 import {
+  averageTimeOfDay,
   formatDuration,
   formatMinutesAsTime,
 } from '../../src/utils/sleepCalculator';
@@ -41,12 +43,8 @@ export default function InsightsScreen() {
     const avgDuration = Math.round(
       logs.reduce((acc, l) => acc + l.plannedSleepMinutes, 0) / logs.length
     );
-    const avgBedtime = Math.round(
-      logs.reduce((acc, l) => acc + l.bedtimeMinutes, 0) / logs.length
-    );
-    const avgWake = Math.round(
-      logs.reduce((acc, l) => acc + l.wakeTimeMinutes, 0) / logs.length
-    );
+    const avgBedtime = averageTimeOfDay(logs.map((l) => l.bedtimeMinutes));
+    const avgWake = averageTimeOfDay(logs.map((l) => l.wakeTimeMinutes));
 
     const variance =
       logs.reduce(
@@ -81,7 +79,7 @@ export default function InsightsScreen() {
       colors={[palette.gradientStart, palette.gradientEnd]}
       style={styles.flex}
     >
-      <SafeAreaView style={styles.flex}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView
           contentContainerStyle={styles.container}
           showsVerticalScrollIndicator={false}

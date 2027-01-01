@@ -4,13 +4,13 @@ import React from 'react';
 import {
   Alert,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Switch,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ALARM_SOUNDS } from '../../src/constants/theme';
 import { useApp } from '../../src/context/AppContext';
 
@@ -33,7 +33,7 @@ export default function SettingsScreen() {
       colors={[palette.gradientStart, palette.gradientEnd]}
       style={styles.flex}
     >
-      <SafeAreaView style={styles.flex}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView
           contentContainerStyle={styles.container}
           showsVerticalScrollIndicator={false}

@@ -3,13 +3,13 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { TimePicker } from '../src/components/TimePicker';
 import { ALARM_SOUNDS, DAY_LABELS } from '../src/constants/theme';
 import { useApp } from '../src/context/AppContext';

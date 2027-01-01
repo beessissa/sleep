@@ -89,6 +89,23 @@ class SleepCycleCalculatorTest {
         assertEquals(LocalDateTime.of(2026, 12, 11, 23, 0), fiveCycles.bedtime)
     }
 
+    @Test
+    fun `averageTimeOfDay handles times on both sides of midnight`() {
+        // 23:00 and 00:30 -> 23:45
+        assertEquals(1425, SleepCycleCalculator.averageTimeOfDay(listOf(1380, 30)))
+        // 23:00 and 01:00 -> 00:00
+        assertEquals(0, SleepCycleCalculator.averageTimeOfDay(listOf(1380, 60)))
+    }
+
+    @Test
+    fun `averageTimeOfDay handles ordinary, single, opposite and empty values`() {
+        // 06:00 and 07:00 -> 06:30
+        assertEquals(390, SleepCycleCalculator.averageTimeOfDay(listOf(360, 420)))
+        assertEquals(1380, SleepCycleCalculator.averageTimeOfDay(listOf(1380)))
+        assertEquals(720, SleepCycleCalculator.averageTimeOfDay(listOf(360, 1080)))
+        assertEquals(0, SleepCycleCalculator.averageTimeOfDay(emptyList()))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun `calculateWakeUpOptions throws on negative latency`() {
         SleepCycleCalculator.calculateWakeUpOptions(

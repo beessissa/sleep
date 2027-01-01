@@ -4,12 +4,12 @@ import React, { useMemo, useState } from 'react';
 import {
   Alert,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { SleepCycleTimeline } from '../../src/components/SleepCycleTimeline';
 import { TimePicker } from '../../src/components/TimePicker';
 import { useApp } from '../../src/context/AppContext';
@@ -128,7 +128,7 @@ export default function CalculatorScreen() {
       colors={[palette.gradientStart, palette.gradientEnd]}
       style={styles.flex}
     >
-      <SafeAreaView style={styles.flex}>
+      <SafeAreaView style={styles.flex} edges={['top', 'left', 'right']}>
         <ScrollView
           contentContainerStyle={styles.container}
           showsVerticalScrollIndicator={false}

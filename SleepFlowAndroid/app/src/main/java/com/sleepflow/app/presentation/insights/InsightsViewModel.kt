@@ -66,8 +66,8 @@ class InsightsViewModel(
         }
 
         val avgDurationMins = filtered.map { it.estimatedSleepDuration }.average().toInt()
-        val avgBedtimeMins = filtered.map { epochToMinutesOfDay(it.bedtime) }.average().toInt()
-        val avgWakeMins = filtered.map { epochToMinutesOfDay(it.wakeUpTime) }.average().toInt()
+        val avgBedtimeMins = SleepCycleCalculator.averageTimeOfDay(filtered.map { epochToMinutesOfDay(it.bedtime) })
+        val avgWakeMins = SleepCycleCalculator.averageTimeOfDay(filtered.map { epochToMinutesOfDay(it.wakeUpTime) })
 
         val variance = filtered.map { abs(it.estimatedSleepDuration - avgDurationMins) }.average()
         val consistency = (100 - (variance / 120.0 * 100.0)).toInt().coerceIn(0, 100)
